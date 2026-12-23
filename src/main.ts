@@ -31,7 +31,7 @@ game.events.once(Phaser.Core.Events.READY, () => {
   // Canvas text needs its font before the bottles are painted, but never wait long for it.
   Promise.race([document.fonts.load('800 27px Figtree'), new Promise(r => setTimeout(r, 1200))]).catch(() => {}).then(() => {
     route(); addEventListener('hashchange', route);
-    new ResizeObserver(() => { const s = size(); if (s.w < 10) return; game.scale.setZoom(1 / density()); game.scale.resize(s.w, s.h); }).observe(stage);
+    new ResizeObserver(() => { const s = size(); if (s.w < 10) return; game.scale.setZoom(1 / density()); game.scale.resize(s.w, s.h); game.canvas.style.width = s.w / density() + 'px'; game.canvas.style.height = s.h / density() + 'px'; game.scale.refresh(); }).observe(stage);
   });
 });
 
