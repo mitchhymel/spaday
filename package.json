@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
-    "test": "node test/logic.test.mts"
+    "test": "node --test \"test/*.test.mts\""
   },
   "dependencies": {
     "phaser": "^4.3.0"

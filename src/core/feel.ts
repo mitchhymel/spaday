@@ -17,7 +17,7 @@ function ctx() {
   if (ac.state !== 'running') ac.resume().catch(() => {});
   return ac;
 }
-function tone(f0: number, f1: number, dur: number, vol: number, type: OscillatorType = 'sine', delay = 0) {
+export function tone(f0: number, f1: number, dur: number, vol: number, type: OscillatorType = 'sine', delay = 0) {
   const a = ctx(); if (!a) return;
   const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
   o.type = type;
@@ -28,6 +28,8 @@ function tone(f0: number, f1: number, dur: number, vol: number, type: Oscillator
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02);
 }
+// The live audio graph, for games that make their own noises.
+export const audio = () => { const a = ctx(); return a && { ac: a, out, noise: noiseBuf }; };
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.7, 1318.5];
 export const unlockAudio = () => { ctx(); };
