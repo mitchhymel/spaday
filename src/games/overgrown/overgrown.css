@@ -1,0 +1,32 @@
+[data-panel=overgrown][data-mode=garden] { color: var(--ink); }
+[data-panel=overgrown] .mid { padding: 0; }
+#og-title { font: 400 25px/1.1 Shrikhand, Georgia, serif; margin: 0; padding-top: 4px; }
+#og-top { align-items: flex-start; }
+#og-tip { margin: 3px 0 0; font-size: 15px; font-weight: 700; line-height: 1.25; min-height: 19px; text-wrap: balance; }
+#og-goals { display: flex; justify-content: center; gap: 8px; margin: 5px -20px 4px; }
+#og-goals > span { display: flex; align-items: center; gap: 4px; background: var(--cream); color: var(--ink); border-radius: 20px; padding: 2px 12px 2px 5px; font-size: 18px; font-variant-numeric: tabular-nums; }
+#og-home { display: flex; justify-content: center; gap: 12px; max-width: 480px; margin: auto; padding-bottom: 8px; }
+#og-home .go { min-height: 54px; font-size: 18px; padding: 12px 28px; }
+#og-todo { background: var(--cream); color: var(--ink); border-radius: 999px; padding: 8px 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 0 #c9b797; }
+#og-todo b { font-size: 18px; color: #9a5a00; white-space: nowrap; }
+#og-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 480px; margin: auto; min-height: 66px; }
+#og-tools > * { position: relative; overflow: hidden; background: var(--cream); color: var(--ink); border-radius: 16px; padding: 9px 2px 7px; font-size: 13px; font-weight: 700; display: grid; justify-items: center; gap: 3px; box-shadow: 0 4px 0 #c9b797; }
+#og-tools > * > * { position: relative; }
+#og-tools svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#og-tools .og-fill { position: absolute; inset: 0; background: linear-gradient(90deg, #ffb3a8, #ffdf8a, #b9e59c, #a8dcf5); transform: scaleY(var(--v, 0)); transform-origin: bottom; transition: transform .35s; }
+#og-tools #og-trowel .og-fill { background: #ffe3a3; }
+#og-tools button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9b797; }
+#og-tools button:disabled { color: #4a6064; cursor: default; }
+#og-tools button[aria-pressed=true] { outline: 3px solid #ffd21f; }
+#og-can { box-shadow: none !important; }
+.og-card { max-width: 480px; margin: auto; background: var(--cream); color: var(--ink); border-radius: 22px; padding: 14px; }
+.og-card p { margin: 0 4px 12px; text-align: center; font-weight: 700; }
+.og-card > div:last-child { display: flex; gap: 10px; }
+.og-card > div:last-child button { flex: 1; min-height: 48px; border-radius: 999px; font-weight: 800; }
+#og-more, #og-cancel { background: #cfe6e1; }
+#og-looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+#og-looks button { background: none; border-radius: 18px; padding: 6px 2px; font-size: 13px; line-height: 1.2; font-weight: 700; display: grid; justify-items: center; align-content: start; gap: 5px; border: 3px solid transparent; }
+#og-looks button[aria-pressed=true] { border-color: var(--coral); background: #ffe3cd; }
+#og-jobs { display: grid; max-height: 48vh; overflow: auto; }
+#og-jobs button { background: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 6px 4px; text-align: left; border-top: 1px solid #e7d5ba; }
+#og-jobs b { color: #9a5a00; white-space: nowrap; } #og-jobs .done { color: #4a6064; } #og-jobs .done b { color: #0e7a78; }

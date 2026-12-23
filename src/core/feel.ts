@@ -17,7 +17,7 @@ function ctx() {
   if (ac.state !== 'running') ac.resume().catch(() => {});
   return ac;
 }
-function tone(f0: number, f1: number, dur: number, vol: number, type: OscillatorType = 'sine', delay = 0) {
+export function tone(f0: number, f1: number, dur: number, vol: number, type: OscillatorType = 'sine', delay = 0) {
   const a = ctx(); if (!a) return;
   const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
   o.type = type;
@@ -27,6 +27,15 @@ function tone(f0: number, f1: number, dur: number, vol: number, type: Oscillator
   g.gain.exponentialRampToValueAtTime(vol, t + .006);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02);
+}
+// A soft burst of filtered noise that slides from one pitch to another: leaves, soil, a whoosh.
+export function hiss(f0: number, f1: number, dur: number, vol: number, delay = 0) {
+  const a = ctx(); if (!a) return;
+  const t = a.currentTime + delay, n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  n.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = .9;
+  f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(f).connect(g).connect(out); n.start(t, Math.random()); n.stop(t + dur + .02);
 }
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.7, 1318.5];
