@@ -28,6 +28,16 @@ export function tone(f0: number, f1: number, dur: number, vol: number, type: Osc
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02);
 }
+// A breath of filtered noise: cloth, paper, a card sliding.
+export function brush(freq: number, dur: number, vol: number, delay = 0) {
+  const a = ctx(); if (!a) return;
+  const t = a.currentTime + delay, n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  n.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(freq * .5, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .25); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(f).connect(g).connect(out); n.start(t, Math.random()); n.stop(t + dur + .02);
+}
+// The live audio graph, for games that make their own noises.
+export const audio = () => { const a = ctx(); return a && { ac: a, out, noise: noiseBuf }; };
 // A soft burst of filtered noise that slides from one pitch to another: leaves, soil, a whoosh.
 export function hiss(f0: number, f1: number, dur: number, vol: number, delay = 0) {
   const a = ctx(); if (!a) return;
@@ -48,6 +58,9 @@ export const sfx = {
   nope() { tone(190, 150, .11, .22, 'triangle'); },
   cork() { tone(260, 620, .06, .5); tone(140, 90, .1, .3); },
   squeak() { tone(700, 1500, .11, .16, 'triangle'); tone(1400, 800, .14, .13, 'triangle', .12); },
+  touch() { const f = rnd(300, 360); tone(f, f * 1.5, .05, .2); },
+  tick() { tone(1250, 900, .03, .1, 'triangle'); },
+  thud(size = 1) { tone(150 - size * 40, 48, .12 + size * .12, .35 + size * .2); tone(90, 50, .06, .15, 'triangle'); },
   seal(step = 0) { [0, 2, 4].forEach((k, i) => { const f = PENTA[(step + k) % PENTA.length]; tone(f, f, .7, .16, 'sine', i * .07); tone(f * 2, f * 2, .35, .05, 'sine', i * .07); }); },
   win() { [0, 2, 3, 5, 7].forEach((k, i) => { tone(PENTA[k], PENTA[k], 1.1, .17, 'sine', i * .1); tone(PENTA[k] / 2, PENTA[k] / 2, 1.3, .08, 'triangle', i * .1); }); },
   // A running pour. fill() takes 0..1 and raises the pitch the way a filling bottle does.
@@ -68,3 +81,11 @@ export const sfx = {
     };
   },
 };
+// A rustle at one steady pitch: leaves, moss, bark.
+export function rustle(freq: number, dur = .09, vol = .12) {
+  const a = ctx(); if (!a) return;
+  const t = a.currentTime, n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  n.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + dur * .3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(f).connect(g).connect(out); n.start(t, Math.random()); n.stop(t + dur + .02);
+}

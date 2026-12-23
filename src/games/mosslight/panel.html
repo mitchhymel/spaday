@@ -1,0 +1,12 @@
+<main data-panel="mosslight" hidden>
+  <header class="bar" id="moss-top">
+    <a class="round" href="#home" aria-label="Back to all games"><svg><use href="#i-back"/></svg></a>
+    <div class="mid"><button id="moss-level" aria-haspopup="dialog">Level 1</button><p id="moss-tip" role="status"></p></div>
+    <button class="round" id="moss-settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+  </header>
+  <footer id="moss-foot">
+    <div id="moss-tools"><button id="moss-restart"><svg><use href="#i-restart"/></svg>Start over</button><button id="moss-hint"><svg><use href="#i-hint"/></svg>Hint</button></div>
+    <div id="moss-done" hidden><p id="moss-memory" role="status"></p><button id="moss-next" class="go">Next</button></div>
+  </footer>
+</main>
+<dialog id="moss-levels" aria-labelledby="moss-lev-title"><h2 id="moss-lev-title">Levels</h2><div id="moss-list"></div><button class="go close">Close</button></dialog>
