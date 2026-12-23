@@ -28,6 +28,14 @@ export function tone(f0: number, f1: number, dur: number, vol: number, type: Osc
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02);
 }
+// A breath of filtered noise: cloth, paper, a card sliding.
+export function brush(freq: number, dur: number, vol: number, delay = 0) {
+  const a = ctx(); if (!a) return;
+  const t = a.currentTime + delay, n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  n.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(freq * .5, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .25); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(f).connect(g).connect(out); n.start(t, Math.random()); n.stop(t + dur + .02);
+}
 // The live audio graph, for games that make their own noises.
 export const audio = () => { const a = ctx(); return a && { ac: a, out, noise: noiseBuf }; };
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);

@@ -1,0 +1,13 @@
+#thread-level { background: none; font: 400 25px/1.1 Shrikhand, Georgia, serif; padding: 9px 14px; }
+#thread-tip { margin: 0; font-size: 15px; line-height: 1.25; min-height: 19px; }
+#thread-tools, #thread-done { max-width: 480px; margin: auto; min-height: 66px; }
+#thread-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+#thread-tools button { background: var(--cream); color: var(--ink); border-radius: 16px; padding: 9px 2px 7px; font-size: 13px; font-weight: 700; display: grid; justify-items: center; gap: 3px; box-shadow: 0 4px 0 #c9b797; }
+#thread-tools button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9b797; }
+#thread-tools button:disabled { background: #9db9b6; box-shadow: none; color: #35595d; cursor: default; }
+#thread-tools svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#thread-done { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--cream); color: var(--ink); border-radius: 20px; padding: 10px 14px 14px 18px; }
+#thread-done p { margin: 0; } #thread-done .go { flex: none; }
+#thread-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; max-height: 45vh; overflow: auto; padding: 4px; }
+#thread-list button { height: 48px; border-radius: 14px; background: #cfe6e1; color: var(--ink); font-weight: 700; }
+#thread-list button[aria-current] { background: var(--wall); color: var(--cream); }
