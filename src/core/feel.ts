@@ -59,3 +59,12 @@ export const sfx = {
     };
   },
 };
+// Building blocks for a game's own sounds: a struck note, and a short brush of filtered noise.
+export { tone };
+export function brush(freq: number, dur = .09, vol = .12) {
+  const a = ctx(); if (!a) return;
+  const t = a.currentTime, n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  n.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + dur * .3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(f).connect(g).connect(out); n.start(t, Math.random()); n.stop(t + dur + .02);
+}
