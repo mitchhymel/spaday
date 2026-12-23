@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spaday</title>
+<meta name="claude:search" content="Spaday is a small collection of calming, tactile games. The first is Decant, a liquid sort puzzle like water sort or Magic Sort: pour colored bath oils between glass bottles until each holds one color, with free undo and hints and no timer. The home screen is a teal tiled bathroom with a tub of foam bubbles to pop like bubble wrap and a rubber duck.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f0785a'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23fff3e2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e5a61">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.500 7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></symbol>
+  <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 17h6M10 20.500h4M8.500 14A6 6 0 1 1 15.500 14c-.6.5-1 1.200-1 2v1h-5v-1c0-.8-.4-1.500-1-2Z"/></symbol>
+  <symbol id="i-extra" viewBox="0 0 24 24"><path d="M6 3h6M7 3v4c0 1-2 2-2 4v7a3 3 0 0 0 3 3h2M11 3v4c0 .7 1 1.400 1.600 2.300M17 12v8M13 16h8"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></symbol>
+</defs></svg>
+
+<div id="stage"></div>
+
+<main data-panel="hub">
+  <header class="bar"><h1>Spaday</h1><span class="grow"></span><claude-share></claude-share><button class="round open-settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button></header>
+  <section id="shelf">
+    <a class="game" href="#decant">
+      <svg class="art" viewBox="0 0 210 170" aria-hidden="true"><defs>
+        <clipPath id="b"><path d="M14 0h22v18c0 10 12 12 12 26v88a14 14 0 0 1-14 14H16a14 14 0 0 1-14-14V44c0-14 12-16 12-26z"/></clipPath>
+        <g id="glass" fill="none"><path d="M14 0h22v18c0 10 12 12 12 26v88a14 14 0 0 1-14 14H16a14 14 0 0 1-14-14V44c0-14 12-16 12-26z" stroke="#e6fbf8" stroke-width="4"/><path d="M11 50v44M11 106v5" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M10 0h30" stroke="#e6fbf8" stroke-width="8" stroke-linecap="round"/></g></defs>
+        <g transform="translate(8 22)"><g clip-path="url(#b)"><path fill="#0a3b41" d="M0 0h50v146H0z"/><path fill="#ff7fc4" d="M0 48h50v98H0z"/></g><use href="#glass"/><path d="M11-16h28l-2 14H13z" fill="#e2a86d"/></g>
+        <g transform="translate(80 22)"><g clip-path="url(#b)"><path fill="#0a3b41" d="M0 0h50v146H0z"/><path fill="#ffd21f" d="M0 52h50v32H0z"/><path fill="#2566e8" d="M0 80h50v34H0z"/><path fill="#e8322f" d="M0 112h50v34H0z"/></g><use href="#glass"/></g>
+        <g transform="translate(152 22)"><g clip-path="url(#b)"><path fill="#0a3b41" d="M0 0h50v146H0z"/><path fill="#5fd8ee" d="M0 82h50v32H0z"/><path fill="#ffd21f" d="M0 112h50v34H0z"/></g><use href="#glass"/></g>
+      </svg>
+      <span class="what"><strong>Decant</strong><span>Pour the bath oils until every bottle holds one color.</span><b class="go" data-status="decant">Play</b></span>
+    </a>
+    <div class="plank"></div>
+  </section>
+</main>
+
+<main data-panel="decant" hidden>
+  <header class="bar" id="decant-top">
+    <a class="round" href="#home" aria-label="Back to all games"><svg><use href="#i-back"/></svg></a>
+    <div class="mid"><button id="level" aria-haspopup="dialog">Level 1</button><p id="tip" role="status"></p></div>
+    <button class="round open-settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+  </header>
+  <footer id="decant-foot">
+    <div id="tools">
+      <button id="undo"><svg><use href="#i-undo"/></svg>Undo</button><button id="hint"><svg><use href="#i-hint"/></svg>Hint</button>
+      <button id="extra"><svg><use href="#i-extra"/></svg>Add bottle</button><button id="restart"><svg><use href="#i-restart"/></svg>Restart</button>
+    </div>
+    <div id="done" hidden><p id="done-text" role="status"></p><button id="next" class="go">Next level</button></div>
+  </footer>
+</main>
+
+<dialog id="settings" aria-labelledby="set-title"><h2 id="set-title">Settings</h2>
+  <label>Sound<input type="checkbox" id="set-sound"></label>
+  <label>Vibration, on phones that support it<input type="checkbox" id="set-buzz"></label>
+  <label>Shapes on the oils, for telling colors apart<input type="checkbox" id="set-symbols"></label>
+  <button class="go close">Done</button></dialog>
+<dialog id="levels" aria-labelledby="lev-title"><h2 id="lev-title">Levels</h2><div id="level-list"></div><button class="go close">Close</button></dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
