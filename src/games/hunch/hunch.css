@@ -1,0 +1,24 @@
+#hunch-level { background: none; font: 400 25px/1.1 Shrikhand, Georgia, serif; padding: 9px 14px; }
+#hunch-top { flex-wrap: wrap; row-gap: 2px; }
+#hunch-top .mid { min-height: 0; }
+#hunch-tip { width: 100%; margin: 0; text-align: center; font-size: 15px; line-height: 1.25; min-height: 38px; text-wrap: balance; }
+#hunch-tools, #hunch-done { max-width: 480px; margin: auto; min-height: 74px; }
+#hunch-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: start; }
+#hunch-tools button { background: var(--cream); color: var(--ink); border-radius: 16px; padding: 9px 2px 7px; font-size: 13px; font-weight: 700; display: grid; justify-items: center; gap: 3px; box-shadow: 0 4px 0 #c9b797; }
+#hunch-tools button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9b797; }
+#hunch-tools svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#hunch-done { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--cream); color: var(--ink); border-radius: 20px; padding: 10px 14px 14px 18px; line-height: 1.25; }
+#hunch-done p { margin: 0; text-wrap: balance; } #hunch-done .go { flex: none; }
+#hunch-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 45vh; overflow: auto; padding: 4px; }
+#hunch-list button { height: 48px; border-radius: 14px; background: #e7d5ba; color: var(--ink); font-weight: 700; }
+#hunch-list button.solved { background: #8fd0c4; }
+#hunch-list button[aria-current] { background: var(--wall); color: var(--cream); }
+/* A phone on its side: the card gets the full height, with the buttons beside it. */
+@media (max-height: 500px) and (orientation: landscape) {
+  #hunch-top { position: absolute; left: 0; width: calc(50% - 130px); margin: 0; justify-content: space-between; }
+  #hunch-top .mid { order: 1; flex: 0 0 100%; }
+  #hunch-tip { order: 2; }
+  #hunch-foot { position: absolute; right: 0; bottom: 0; width: calc(50% - 130px); }
+  #hunch-tools { grid-template-columns: minmax(0, 130px); justify-content: center; }
+  #hunch-done { flex-direction: column; text-align: center; }
+}

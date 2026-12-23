@@ -39,6 +39,9 @@ export const sfx = {
   nope() { tone(190, 150, .11, .22, 'triangle'); },
   cork() { tone(260, 620, .06, .5); tone(140, 90, .1, .3); },
   squeak() { tone(700, 1500, .11, .16, 'triangle'); tone(1400, 800, .14, .13, 'triangle', .12); },
+  touch() { const f = rnd(300, 360); tone(f, f * 1.5, .05, .2); },
+  tick() { tone(1250, 900, .03, .1, 'triangle'); },
+  thud(size = 1) { tone(150 - size * 40, 48, .12 + size * .12, .35 + size * .2); tone(90, 50, .06, .15, 'triangle'); },
   seal(step = 0) { [0, 2, 4].forEach((k, i) => { const f = PENTA[(step + k) % PENTA.length]; tone(f, f, .7, .16, 'sine', i * .07); tone(f * 2, f * 2, .35, .05, 'sine', i * .07); }); },
   win() { [0, 2, 3, 5, 7].forEach((k, i) => { tone(PENTA[k], PENTA[k], 1.1, .17, 'sine', i * .1); tone(PENTA[k] / 2, PENTA[k] / 2, 1.3, .08, 'triangle', i * .1); }); },
   // A running pour. fill() takes 0..1 and raises the pitch the way a filling bottle does.
