@@ -36,6 +36,8 @@ export function brush(freq: number, dur: number, vol: number, delay = 0) {
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .25); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   n.connect(f).connect(g).connect(out); n.start(t, Math.random()); n.stop(t + dur + .02);
 }
+// The live audio graph, for games that make their own noises.
+export const audio = () => { const a = ctx(); return a && { ac: a, out, noise: noiseBuf }; };
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.7, 1318.5];
 export const unlockAudio = () => { ctx(); };
