@@ -11,3 +11,4 @@ A collection of calm, tactile games, built with Phaser 4 and TypeScript.
 - `src/games/mosslight` is the forest puzzle: twelve things to handle, each hiding a word. `logic.ts` has the words and letter shapes, `toys.ts` the puzzles.
 - `src/games/overgrown` is the match-3 game. `logic.ts` has the rules, `levels.ts` makes the levels, and `gardenArt.ts` draws the garden that stars restore.
 - To add a game: write a Phaser scene, add its panel and shelf entry to `index.html`, and list it in `src/games/index.ts`. Shelf art is drawn in a `viewBox` of about 210 by 170 and stands on its bottom edge. Tests in `test/*.test.mts` run by themselves.
+- Every push to `main` is tested, built and published to https://mitchhymel.github.io/spaday/ by `.github/workflows/pages.yml`.

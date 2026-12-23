@@ -43,3 +43,18 @@ for (const key of ['sound', 'buzz', 'symbols'] as const) {
   const box = $<HTMLInputElement>('set-' + key); box.checked = settings[key];
   box.addEventListener('change', () => { setSetting(key, box.checked); if (key === 'sound') sfx.pop(); if (key === 'buzz') buzz(30); game.events.emit('settings'); });
 }
+
+// On Claude, <claude-share> draws the share button. Anywhere else it draws nothing, so this one stands in.
+const share = $<HTMLButtonElement>('share');
+if ('claude' in window) share.remove();
+else {
+  document.querySelector('claude-share')?.remove(); share.hidden = false;
+  const icon = share.querySelector('use')!;
+  share.addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    if (navigator.share) { navigator.share({ title: 'Spaday', url }).catch(() => { /* closed without sharing */ }); return; }
+    try { await navigator.clipboard.writeText(url); } catch { return; }
+    icon.setAttribute('href', '#i-done'); share.setAttribute('aria-label', 'Link copied');
+    setTimeout(() => { icon.setAttribute('href', '#i-share'); share.setAttribute('aria-label', 'Share'); }, 1800);
+  });
+}

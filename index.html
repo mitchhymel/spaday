@@ -14,6 +14,8 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 8 12 3.500 16.500 8M6 12v8h12v-8"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.500 7"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></symbol>
   <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 17h6M10 20.500h4M8.500 14A6 6 0 1 1 15.500 14c-.6.5-1 1.200-1 2v1h-5v-1c0-.8-.4-1.500-1-2Z"/></symbol>
@@ -24,7 +26,7 @@
 <div id="stage"></div>
 
 <main data-panel="hub">
-  <header class="bar"><h1>Spaday</h1><span class="grow"></span><claude-share></claude-share><button class="round open-settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button></header>
+  <header class="bar"><h1>Spaday</h1><span class="grow"></span><claude-share></claude-share><button class="round" id="share" aria-label="Share" hidden><svg><use href="#i-share"/></svg></button><button class="round open-settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button></header>
   <section id="shelf">
     <a class="game" href="#decant">
       <svg class="art" viewBox="0 0 210 170" aria-hidden="true"><defs>
