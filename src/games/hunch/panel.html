@@ -1,0 +1,14 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5v14l10-7ZM19 5v14"/></symbol></defs></svg>
+<main data-panel="hunch" hidden>
+  <header class="bar" id="hunch-top">
+    <a class="round" href="#home" aria-label="Back to all games"><svg><use href="#i-back"/></svg></a>
+    <div class="mid"><button id="hunch-level" aria-haspopup="dialog">Puzzle 1</button></div>
+    <button class="round open-settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+    <p id="hunch-tip" role="status"></p>
+  </header>
+  <footer id="hunch-foot">
+    <div id="hunch-tools"><button id="hunch-hint"><svg><use href="#i-hint"/></svg>Hint</button><button id="hunch-restart"><svg><use href="#i-restart"/></svg>Start over</button><button id="hunch-skip"><svg><use href="#i-skip"/></svg>Skip</button></div>
+    <div id="hunch-done" hidden><p id="hunch-aha" role="status"></p><button id="hunch-next" class="go">Next puzzle</button></div>
+  </footer>
+</main>
+<dialog id="hunch-levels" aria-labelledby="hunch-lev-title"><h2 id="hunch-lev-title">Puzzles</h2><div id="hunch-list"></div><button class="go close">Close</button></dialog>

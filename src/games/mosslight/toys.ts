@@ -1,7 +1,7 @@
 // The twelve things to touch. Each one hides the same kind of pen strokes in its own way, on a 360 x 380 stage.
 import Phaser from 'phaser';
 import { Popper, paint } from '../../core/bubbles.ts';
-import { brush, buzz, tone } from '../../core/feel.ts';
+import { rustle, buzz, tone } from '../../core/feel.ts';
 import { calm } from '../../core/store.ts';
 import { blob, carve, ink, leafPath, rock, woodFace } from './art.ts';
 import { MOON_AT, PUFFS, dots, layWord, rng, segments, shadowShift, type Pt, type Stroke, type ToyName } from './logic.ts';
@@ -58,7 +58,7 @@ class Leaves extends Toy {
       const push = (1 - d / 42) * 210 + 50, v = Math.min(len * 26, 520); hit++;
       l.vx = l.vx * .4 + dx / len * v + ox / (d + 1) * push; l.vy = l.vy * .4 + dy / len * v + oy / (d + 1) * push; l.spin += (Math.random() - .5) * 9;
     }
-    if (hit && this.scene.time.now > this.hush) { brush(1700 + Math.random() * 2300, .1, Math.min(.16, .04 + hit * .012)); buzz(4); this.hush = this.scene.time.now + 45; }
+    if (hit && this.scene.time.now > this.hush) { rustle(1700 + Math.random() * 2300, .1, Math.min(.16, .04 + hit * .012)); buzz(4); this.hush = this.scene.time.now + 45; }
   }
   update(dt: number) {
     let over = 0; const drag = Math.exp(-4.2 * dt);
@@ -126,10 +126,10 @@ class Holes extends Toy {
       HOLES.forEach(([x, y], i) => { blob(c, x, y, 25, 25, .12, 50 + i); c.fillStyle = '#2c6a30'; c.fill(); }); punch();
     }), 0, 0, 200 / 380, 100 / 210));
   }
-  down(x: number, y: number) { if (this.found) return; this.grab = [this.leaf.x - x, this.leaf.y - y]; brush(1400, .12, .1); buzz(6); this.scene.tweens.add({ targets: this.leaf, scale: 1.03, duration: 110 }); }
+  down(x: number, y: number) { if (this.found) return; this.grab = [this.leaf.x - x, this.leaf.y - y]; rustle(1400, .12, .1); buzz(6); this.scene.tweens.add({ targets: this.leaf, scale: 1.03, duration: 110 }); }
   move(x: number, y: number, dx: number, dy: number) {
     if (!this.grab || this.found) return; this.leaf.setPosition(clamp(x + this.grab[0], 20, 340), clamp(y + this.grab[1], 30, 360));
-    if (Math.hypot(dx, dy) > 2 && this.scene.time.now > this.hush) { brush(800 + Math.random() * 500, .08, .05); this.hush = this.scene.time.now + 80; }
+    if (Math.hypot(dx, dy) > 2 && this.scene.time.now > this.hush) { rustle(800 + Math.random() * 500, .08, .05); this.hush = this.scene.time.now + 80; }
     if (Math.hypot(this.leaf.x - HOME[0], this.leaf.y - HOME[1]) < 9) { this.grab = null; this.found = true; thunk(); this.scene.tweens.add({ targets: this.leaf, x: HOME[0], y: HOME[1], scale: 1, duration: 170, ease: 'Back.easeOut', onComplete: () => { this.found = false; this.reveal(); } }); }
   }
   up() { if (this.grab) this.scene.tweens.add({ targets: this.leaf, scale: 1, duration: 140 }); this.grab = null; }
@@ -181,11 +181,11 @@ class Logs extends Toy {
   move(_x: number, _y: number, dx: number) { if (this.held < 0 || this.found) return; const l = this.logs[this.held]; l.to = clamp(l.to + dx, -96, 96); }
   up() {
     if (this.held < 0) return; const l = this.logs[this.held], other = this.logs.find(o => o !== l && Math.abs(o.to - l.to) < 9); this.held = -1;
-    if (Math.abs(l.to) < 9) { l.to = 0; thunk(); } else if (other) { l.to = other.to; thunk(); } else brush(500, .06, .06);
+    if (Math.abs(l.to) < 9) { l.to = 0; thunk(); } else if (other) { l.to = other.to; thunk(); } else rustle(500, .06, .06);
     if (this.logs.every(o => o.to === this.logs[0].to)) { this.found = true; this.logs.forEach(o => { o.to = 0; }); this.scene.time.delayedCall(380, () => { this.found = false; this.reveal(); }); }
   }
   update(dt: number) {
-    this.logs.forEach((l, k) => { l.x = near(l.x, l.to, 24, dt); l.i.x = l.x - 100; if (k === this.held) { const n = Math.round(l.x / 13); if (n !== this.notch) { this.notch = n; tone(170 + k * 22, 130 + k * 20, .05, .2); brush(420, .05, .06); buzz(4); } } });
+    this.logs.forEach((l, k) => { l.x = near(l.x, l.to, 24, dt); l.i.x = l.x - 100; if (k === this.held) { const n = Math.round(l.x / 13); if (n !== this.notch) { this.notch = n; tone(170 + k * 22, 130 + k * 20, .05, .2); rustle(420, .05, .06); buzz(4); } } });
   }
 }
 
@@ -270,10 +270,10 @@ class Wings extends Toy {
     this.pic(this.tex('moth', 80, 260, c => { c.strokeStyle = '#f0c98a'; c.lineWidth = 4; c.lineCap = 'round'; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(40 + s * 5, 48); c.quadraticCurveTo(40 + s * 12, 12, 40 + s * 32, 8); c.stroke(); } c.fillStyle = '#4b2f2b'; c.beginPath(); c.ellipse(40, 150, 14, 78, 0, 0, TAU); c.fill(); c.fillStyle = '#d9b48a'; c.beginPath(); c.ellipse(40, 92, 18, 32, 0, 0, TAU); c.fill(); c.fillStyle = '#4b2f2b'; c.beginPath(); c.arc(40, 56, 14, 0, TAU); c.fill(); c.strokeStyle = '#d9b48a'; c.lineWidth = 3; for (let y = 134; y < 210; y += 15) { c.beginPath(); c.moveTo(29, y); c.quadraticCurveTo(40, y + 6, 51, y); c.stroke(); } }), 180, 40, .5, 0);
     this.show(0);
   }
-  down(x: number) { if (this.found) return; this.held = x < 180 ? -1 : 1; if (this.held > 0 && this.to > .5) this.held = -1; brush(2600, .1, .08); buzz(5); if (this.held > 0) this.dust = 1; }
+  down(x: number) { if (this.found) return; this.held = x < 180 ? -1 : 1; if (this.held > 0 && this.to > .5) this.held = -1; rustle(2600, .1, .08); buzz(5); if (this.held > 0) this.dust = 1; }
   move(x: number) { if (this.held < 0 && !this.found) this.to = clamp((x - 40) / 270, 0, 1); }
-  up() { if (this.held < 0 && !this.found) { this.to = this.to > .72 ? 1 : 0; if (this.to) { this.found = true; thunk(); this.scene.time.delayedCall(360, () => { this.found = false; this.reveal(); }); } else brush(1500, .16, .1); } this.held = 0; }
-  update(dt: number, now: number) { this.fold = near(this.fold, this.to, 12, dt); this.dust = near(this.dust, 0, 3, dt); const n = Math.round(this.fold * 9); if (n !== this.notch) { this.notch = n; brush(1800 + n * 160, .07, .07); buzz(4); } this.show(now); }
+  up() { if (this.held < 0 && !this.found) { this.to = this.to > .72 ? 1 : 0; if (this.to) { this.found = true; thunk(); this.scene.time.delayedCall(360, () => { this.found = false; this.reveal(); }); } else rustle(1500, .16, .1); } this.held = 0; }
+  update(dt: number, now: number) { this.fold = near(this.fold, this.to, 12, dt); this.dust = near(this.dust, 0, 3, dt); const n = Math.round(this.fold * 9); if (n !== this.notch) { this.notch = n; rustle(1800 + n * 160, .07, .07); buzz(4); } this.show(now); }
   private show(now: number) {
     const s = 1 / this.res, idle = calm.matches ? 0 : Math.sin(now / 900) * .025, f = Math.cos(this.fold * Math.PI), open = 1 - this.fold;
     this.left.forEach(i => i.setScale((-f + idle * open) * s, s)); this.right.forEach(i => i.setScale((1 - idle * open - Math.abs(Math.sin(now / 60)) * this.dust * .25) * s, s));
@@ -379,12 +379,12 @@ class Stack extends Toy {
   }
   down(x: number, y: number) {
     if (this.found) return; const order = [...this.leaves.keys()].sort((a, b) => this.box.getIndex(this.leaves[b].p) - this.box.getIndex(this.leaves[a].p));
-    for (const k of order) { const l = this.leaves[k], c = Math.cos(-l.p.rotation), s = Math.sin(-l.p.rotation), dx = x - l.p.x, dy = y - l.p.y, u = dx * c - dy * s, v = dx * s + dy * c; if (Math.abs(u) < 140 && Math.abs(v) < 72 * (1 - (u / 150) ** 2) + 8) { this.held = k; this.off = [l.x - x, l.y - y]; l.home = false; this.box.bringToTop(l.p); this.leaves.forEach(o => this.box.bringToTop(o.v)); brush(1900, .12, .1); buzz(7); return; } }
+    for (const k of order) { const l = this.leaves[k], c = Math.cos(-l.p.rotation), s = Math.sin(-l.p.rotation), dx = x - l.p.x, dy = y - l.p.y, u = dx * c - dy * s, v = dx * s + dy * c; if (Math.abs(u) < 140 && Math.abs(v) < 72 * (1 - (u / 150) ** 2) + 8) { this.held = k; this.off = [l.x - x, l.y - y]; l.home = false; this.box.bringToTop(l.p); this.leaves.forEach(o => this.box.bringToTop(o.v)); rustle(1900, .12, .1); buzz(7); return; } }
   }
   move(x: number, y: number) { if (this.held < 0) return; const l = this.leaves[this.held]; l.x = clamp(x + this.off[0], 20, 340); l.y = clamp(y + this.off[1], 60, 350); }
   up() {
     if (this.held < 0) return; const l = this.leaves[this.held]; this.held = -1;
-    if (Math.hypot(l.x - 180, l.y - 144) < 40) { l.x = 180; l.y = 144; l.home = true; thunk(); const n = this.leaves.filter(o => o.home).length; tone(440 + n * 110, 440 + n * 110, .5, .12); } else brush(1200, .1, .07);
+    if (Math.hypot(l.x - 180, l.y - 144) < 40) { l.x = 180; l.y = 144; l.home = true; thunk(); const n = this.leaves.filter(o => o.home).length; tone(440 + n * 110, 440 + n * 110, .5, .12); } else rustle(1200, .1, .07);
     if (this.leaves.every(o => o.home)) { this.found = true; this.scene.time.delayedCall(360, () => { this.found = false; this.reveal(); }); }
   }
   update(dt: number) {
