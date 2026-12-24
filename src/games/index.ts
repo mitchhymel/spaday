@@ -12,6 +12,8 @@ import { MosslightScene, status as mosslightStatus } from './mosslight/Mosslight
 import { mosslightPanel } from './mosslight/panel.ts';
 import { OvergrownScene, progress as overgrown } from './overgrown/OvergrownScene.ts';
 import { overgrownPanel } from './overgrown/panel.ts';
+import { JangleScene, progress as jangle } from './jangle/JangleScene.ts';
+import { janglePanel } from './jangle/panel.ts';
 export interface Game { id: string; name: string; scene: new () => Phaser.Scene; status: () => string; panel: (g: Phaser.Game) => { enter(): void } }
 export const GAMES: Game[] = [
   { id: 'decant', name: 'Decant', scene: DecantScene, status: () => 'Play level ' + progress().n, panel: decantPanel },
@@ -20,4 +22,5 @@ export const GAMES: Game[] = [
   { id: 'hunch', name: 'Hunch', scene: HunchScene, status: () => 'Play puzzle ' + hunchProgress().n, panel: hunchPanel },
   { id: 'mosslight', name: 'Mosslight', scene: MosslightScene, status: mosslightStatus, panel: mosslightPanel },
   { id: 'overgrown', name: 'Overgrown', scene: OvergrownScene, status: () => 'Play level ' + overgrown().n, panel: overgrownPanel },
+  { id: 'jangle', name: 'Jangle', scene: JangleScene, status: () => 'Play level ' + jangle().n, panel: janglePanel },
 ];
