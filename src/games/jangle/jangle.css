@@ -1,0 +1,14 @@
+#jg-level { background: none; font: 400 25px/1.1 Shrikhand, Georgia, serif; padding: 9px 14px; }
+#jg-tip { margin: 0 auto; max-width: 400px; font-size: 15px; line-height: 1.25; min-height: 38px; text-wrap: balance; }
+#jg-tools, #jg-done { max-width: 480px; margin: auto; min-height: 58px; }
+#jg-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#jg-tools button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 16px; background: #ffe9f0; color: #4a1238; font-weight: 700; box-shadow: 0 4px 0 #c78fa9; }
+#jg-tools button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c78fa9; }
+#jg-tools button:disabled { background: #9b7089; color: #35112c; box-shadow: none; transform: none; cursor: default; }
+#jg-tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#jg-done { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #ffe9f0; color: #4a1238; border-radius: 20px; padding: 6px 8px 8px 16px; }
+#jg-done p { margin: 0; line-height: 1.25; } #jg-done .go { flex: none; }
+#jg-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; max-height: 45vh; overflow: auto; padding: 4px; }
+#jg-list button { height: 48px; border-radius: 14px; background: #f5cfdd; color: #4a1238; font-weight: 700; }
+#jg-list button:disabled { opacity: .45; cursor: default; } #jg-list button[aria-current] { background: #6b2650; color: #fff; }
+@media (max-height: 560px) { #jg-tip { min-height: 19px; } }
