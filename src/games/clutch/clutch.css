@@ -1,0 +1,23 @@
+#cl-top .round { box-shadow: 0 3px 0 rgb(40 25 45 / .35); }
+#cl-top .mid { min-height: 0; }
+#cl-card { display: inline-block; background: #fff3e2; color: #3a2016; border-radius: 20px; padding: 6px 16px 7px; box-shadow: 0 3px 0 rgb(40 25 45 / .35); }
+#cl-name { font: 400 20px/1.15 Shrikhand, Georgia, serif; margin: 0; white-space: nowrap; }
+#cl-counts { display: flex; justify-content: center; gap: 14px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+#cl-counts span { display: flex; align-items: center; gap: 4px; } #cl-counts b { min-width: 2ch; text-align: left; }
+#cl-meat.full b { color: #c02c1c; }
+#cl-tip { align-self: center; margin: 10px 16px 0; max-width: 340px; padding: 7px 14px; border-radius: 16px; background: rgb(44 24 40 / .84); color: #fff3e2; font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; } #cl-tip:empty { visibility: hidden; }
+#cl-tools { display: flex; justify-content: space-between; gap: 10px; max-width: 480px; margin: auto; }
+#cl-tools button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 6px 16px; border-radius: 18px; background: #fff3e2; color: #3a2016; font-weight: 800; box-shadow: 0 4px 0 #b99a76; white-space: nowrap; }
+#cl-tools button:active { transform: translateY(3px); box-shadow: 0 1px 0 #b99a76; }
+#cl-tools svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cl-faces { display: flex; } .cl-faces:empty { display: none; } .cl-faces canvas + canvas { margin-left: -12px; }
+#cl-toast { display: flex; align-items: center; gap: 12px; max-width: 340px; margin: 0 auto 12px; padding: 8px 18px 8px 10px; border-radius: 22px; background: #fff3e2; color: #3a2016; box-shadow: 0 4px 0 #b99a76; animation: cl-up .32s cubic-bezier(.2, 1.5, .5, 1); }
+#cl-toast canvas, .cl-dino canvas { flex: none; } #cl-toast > span, .cl-dino > span { display: grid; line-height: 1.25; } #cl-toast strong { font: 400 20px/1.15 Shrikhand, Georgia, serif; }
+@keyframes cl-up { from { transform: translateY(30px) scale(.9); opacity: 0; } } @media (prefers-reduced-motion: reduce) { #cl-toast { animation: none; } }
+.cl-dialog[open] { display: flex; flex-direction: column; color: #3a2016; } .cl-dialog h2, .cl-dialog .close { flex: none; } .cl-body { display: grid; grid-auto-rows: max-content; gap: 8px; overflow: auto; padding: 3px; } .cl-body p { margin: 0 0 6px; }
+.cl-dino, .cl-place { text-align: left; border-radius: 16px; background: #f6dfbd; color: inherit; padding: 8px 14px; min-height: 52px; }
+.cl-dino { display: flex; min-height: 80px; align-items: center; gap: 12px; } .cl-dino em { font-style: normal; font-weight: 700; font-size: 14px; color: #7a4a22; }
+.cl-dino[aria-pressed=true] { background: #bfe6cf; box-shadow: inset 0 0 0 3px #2c8264; } .cl-dino[aria-pressed=true] em { color: #1c5c45; }
+.cl-dino:disabled, .cl-place:disabled { background: #f7ead3; color: #7c6653; cursor: default; }
+.cl-place { display: grid; line-height: 1.3; } .cl-place.cl-next { background: #ffc845; font-weight: 800; text-align: center; place-content: center; }
+@media (max-height: 480px) { #cl-tip { margin-top: 4px; } }
